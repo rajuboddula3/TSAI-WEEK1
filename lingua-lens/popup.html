@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinguaLens</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-content">
+        <span class="logo">🌐</span>
+        <div>
+          <h1 class="app-name">LinguaLens</h1>
+          <p class="tagline">Instant page translation</p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Language Selector -->
+      <section class="section">
+        <h2 class="section-title">Translate To</h2>
+        <div class="lang-grid" id="langGrid">
+          <!-- Populated by popup.js -->
+        </div>
+      </section>
+
+      <!-- Translate Entire Page -->
+      <section class="section">
+        <button class="page-translate-btn" id="translatePageBtn">
+          <span class="btn-icon">🌍</span>
+          Translate This Page
+        </button>
+      </section>
+
+      <!-- Quick Translate Input -->
+      <section class="section">
+        <h2 class="section-title">Quick Translate</h2>
+        <textarea
+          id="quickInput"
+          class="quick-input"
+          placeholder="Type or paste text here…"
+          rows="3"
+        ></textarea>
+        <button class="translate-btn" id="translateBtn">
+          <span class="btn-icon">🌐</span>
+          Translate Now
+        </button>
+        <div class="quick-result" id="quickResult" style="display:none">
+          <div class="result-label">Translation</div>
+          <div class="result-text" id="resultText"></div>
+          <button class="copy-result-btn" id="copyResultBtn">📋 Copy</button>
+        </div>
+      </section>
+
+      <!-- How to Use -->
+      <section class="section tips-section">
+        <h2 class="section-title">How to Use</h2>
+        <ul class="tips-list">
+          <li>
+            <span class="tip-icon">🖱️</span>
+            <span><strong>Select</strong> any text on a page — a translate button appears</span>
+          </li>
+          <li>
+            <span class="tip-icon">⌨️</span>
+            <span>Press <kbd>Alt+T</kbd> after selecting text for quick translate</span>
+          </li>
+          <li>
+            <span class="tip-icon">🖱️</span>
+            <span><strong>Right-click</strong> selected text → "Translate with LinguaLens"</span>
+          </li>
+          <li>
+            <span class="tip-icon">⎋</span>
+            <span>Press <kbd>Esc</kbd> to dismiss the translation card</span>
+          </li>
+          <li>
+            <span class="tip-icon">🌍</span>
+            <span>Click <strong>Translate This Page</strong> to translate the entire page</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Powered by Google Translate · Free &amp; no API key needed
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
